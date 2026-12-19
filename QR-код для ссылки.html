@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR-код для ссылки</title>
+<meta name="claude:search" content="Маленький генератор QR-кодов: вставляешь ссылку на сайт и получаешь QR-код, который можно показать на экране или сохранить как картинку. Заполнен ссылкой на демо-сайт барбершопа.">
+<style>
+:root{--bg:#F1F3F5;--ink:#16212B;--muted:#5A6874;--line:#CBD3DA;--field:#fff;--accent:#0E6F6A;--on-accent:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171D;--ink:#E8EDF1;--muted:#9AA8B3;--line:#2B3A46;--field:#18222A;--accent:#38B2AB;--on-accent:#06201F}}
+:root[data-theme="dark"]{--bg:#10171D;--ink:#E8EDF1;--muted:#9AA8B3;--line:#2B3A46;--field:#18222A;--accent:#38B2AB;--on-accent:#06201F}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:40px 20px}
+h1{font-size:24px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 20px;color:var(--muted)}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;min-height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);font:inherit}
+button{width:100%;min-height:52px;margin-top:12px;border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:600 16px system-ui,sans-serif;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.qr{margin:28px auto 12px;width:max-content;max-width:100%;padding:16px;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.qr img,.qr canvas{display:block;max-width:100%;height:auto}
+.hint{text-align:center;font-size:15px;margin:0}
+.err{color:#C0392B;text-align:center;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+  <h1>QR-код для ссылки</h1>
+  <p>Вставь адрес сайта и нажми кнопку. Для печати лучше сохранить картинку.</p>
+  <label for="url">Ссылка</label>
+  <input id="url" type="url" inputmode="url" autocomplete="off" value="https://claude.ai/artifact/2VyCUhyN8kFtFBnSuRTn6t">
+  <button id="go" type="button">Сделать QR-код</button>
+  <div class="qr" id="qr"></div>
+  <p class="err" id="err"></p>
+  <p class="hint">Чтобы сохранить, зажми QR-код пальцем и выбери «Сохранить изображение».</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const box = document.getElementById("qr"), err = document.getElementById("err"), inp = document.getElementById("url");
+function make(){
+  err.textContent = "";
+  box.innerHTML = "";
+  const text = inp.value.trim();
+  if (!text) { err.textContent = "Вставь ссылку, чтобы получить QR-код."; return; }
+  if (typeof QRCode === "undefined") { err.textContent = "Не загрузился генератор. Проверь интернет и обнови страницу."; return; }
+  try {
+    new QRCode(box, { text, width: 280, height: 280, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  } catch (e) {
+    err.textContent = "Ссылка слишком длинная для QR-кода. Попробуй короче.";
+  }
+}
+document.getElementById("go").addEventListener("click", make);
+inp.addEventListener("keydown", e => { if (e.key === "Enter") make(); });
+make();
+</script>
+</body>
+</html>

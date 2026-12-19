@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Барбершоп Север</title>
+<meta name="claude:search" content="Демо-сайт барбершопа в Жезказгане: одна страница с ценами на стрижки и бороду, часами работы, адресом и кнопками для звонка и WhatsApp. Шаблон сайта-визитки для местного бизнеса.">
+<meta name="theme-color" content="#F1F3F5">
+<meta name="description" content="Барбершоп Север: стрижки, борода, уход. Запись по телефону и в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F1F3F5;--surface:#fff;--ink:#16212B;--muted:#5A6874;--line:#CBD3DA;--accent:#0E6F6A;--on-accent:#fff;--ok:#1F8A4C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:Unbounded,Onest,system-ui,sans-serif;margin:0}
+h1{font-weight:700;font-size:clamp(30px,8.5vw,54px);line-height:1.08;letter-spacing:-.01em;padding-top:max(56px,calc(env(safe-area-inset-top,0px) + 40px))}
+h2{font-weight:500;font-size:22px;line-height:1.25;margin-bottom:18px}
+.tagline{color:var(--muted);max-width:34ch;margin:16px 0 22px;font-size:19px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-weight:500;font-size:15px;margin-bottom:24px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.status.open .dot{background:var(--ok)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;font:600 16px Onest,system-ui,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{padding-top:56px}
+.prices{list-style:none;margin:0;padding:0}
+.prices li{padding:14px 0;border-bottom:1px solid var(--line)}
+.prices li:first-child{border-top:1px solid var(--line)}
+.row{display:flex;align-items:baseline;gap:10px}
+.row .name{font-weight:600}
+.leader{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.price{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.desc{margin:2px 0 0;color:var(--muted);font-size:15px}
+.info{display:grid;gap:16px}
+@media(min-width:720px){.info{grid-template-columns:1fr 1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.box h3{margin:0 0 10px;font:600 17px Onest,sans-serif}
+.box p{margin:0 0 14px}
+.box a{color:var(--accent);font-weight:600}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:7px 10px;margin:0 -10px;border-radius:8px;font-variant-numeric:tabular-nums}
+.hours li.today{background:var(--paper);font-weight:600}
+.hours .off{color:var(--muted)}
+footer{padding:56px 0 24px;color:var(--muted);font-size:15px}
+footer a{color:var(--ink);font-weight:500;margin-right:16px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}
+@media(min-width:720px){.bar{display:none}body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1 id="name"></h1>
+  <p class="tagline" id="tagline"></p>
+  <div class="status" id="status"><span class="dot"></span><span id="statusText"></span></div>
+  <div class="actions" id="heroActions"></div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Услуги и цены</h2>
+    <ul class="prices" id="services"></ul>
+  </section>
+
+  <section>
+    <h2>Как нас найти</h2>
+    <div class="info">
+      <div class="box">
+        <h3>Адрес</h3>
+        <p id="address"></p>
+        <a id="map" target="_blank" rel="noopener">Открыть в 2GIS</a>
+      </div>
+      <div class="box">
+        <h3>Часы работы</h3>
+        <ul class="hours" id="hours"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a id="ig" target="_blank" rel="noopener"></a><a id="tel"></a>
+  <p id="copy"></p>
+</footer>
+
+<div class="bar" id="bar"></div>
+
+<script>
+/* ===== НАСТРОЙКИ: меняйте только этот блок ===== */
+const C = {
+  name: "Барбершоп Север",
+  tagline: "Стрижки, борода и уход. Запись на удобное время за минуту.",
+  city: "Жезказган",
+  address: "ул. Абая, 10",
+  twogis: "https://2gis.kz/",
+  phone: "+7 700 000 00 00",
+  whatsapp: "77000000000",              // номер без плюса и пробелов
+  whatsappText: "Здравствуйте! Хочу записаться.",
+  instagram: "north.barber",            // ник без @
+  accent: "#0E6F6A",                    // главный цвет сайта
+  timezone: "Asia/Almaty",
+  hours: ["10:00-21:00","10:00-21:00","10:00-21:00","10:00-21:00","10:00-21:00","11:00-20:00",null], // Пн..Вс, null = выходной
+  services: [
+    { name: "Мужская стрижка", desc: "Мытьё головы и укладка", price: 6000 },
+    { name: "Оформление бороды", desc: "Машинка, бритва, горячее полотенце", price: 4000 },
+    { name: "Стрижка и борода", price: 9000 },
+    { name: "Детская стрижка", desc: "До 12 лет", price: 4500 }
+  ]
+};
+/* ============================================== */
+
+const DAYS = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+const NEXT = ["в понедельник","во вторник","в среду","в четверг","в пятницу","в субботу","в воскресенье"];
+const $ = id => document.getElementById(id);
+const fmt = n => new Intl.NumberFormat("ru-RU").format(n).replace(/\s/g," ") + " ₸";
+const digits = s => s.replace(/\D/g,"");
+
+document.documentElement.style.setProperty("--accent", C.accent);
+document.title = C.name;
+$("name").textContent = C.name;
+$("tagline").textContent = C.tagline;
+
+const wa = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(C.whatsappText);
+const call = "tel:+" + digits(C.phone);
+const buttons = `<a class="btn primary" href="${call}">Позвонить</a><a class="btn" href="${wa}" target="_blank" rel="noopener">Написать в WhatsApp</a>`;
+$("heroActions").innerHTML = buttons;
+$("bar").innerHTML = `<a class="btn primary" href="${call}">Позвонить</a><a class="btn" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`;
+
+$("services").innerHTML = C.services.map(s => `
+  <li><div class="row"><span class="name">${s.name}</span><span class="leader"></span><span class="price">${fmt(s.price)}</span></div>
+  ${s.desc ? `<p class="desc">${s.desc}</p>` : ""}</li>`).join("");
+
+$("address").textContent = C.city + ", " + C.address;
+$("map").href = C.twogis;
+$("ig").textContent = "Instagram";
+$("ig").href = "https://instagram.com/" + C.instagram;
+$("tel").textContent = C.phone;
+$("tel").href = call;
+$("copy").textContent = "© " + new Date().getFullYear() + " " + C.name;
+
+function nowIn(tz){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:tz,weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  return { day: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(g("weekday")), min: +g("hour")*60 + +g("minute") };
+}
+const toMin = s => { const [h,m] = s.split(":"); return +h*60 + +m; };
+
+function render(){
+  const {day,min} = nowIn(C.timezone);
+  let open = false, text = "Закрыто";
+  const t = C.hours[day];
+  if (t) {
+    const [a,b] = t.split("-");
+    if (min >= toMin(a) && min < toMin(b)) { open = true; text = "Открыто до " + b; }
+    else if (min < toMin(a)) text = "Закрыто, откроемся в " + a;
+  }
+  if (!open && text === "Закрыто") {
+    for (let i = 1; i <= 7; i++) {
+      const d = (day + i) % 7;
+      if (C.hours[d]) { text = "Закрыто, откроемся " + (i === 1 ? "завтра" : NEXT[d]) + " в " + C.hours[d].split("-")[0]; break; }
+    }
+  }
+  $("status").className = "status" + (open ? " open" : "");
+  $("statusText").textContent = text;
+  $("hours").innerHTML = C.hours.map((h,i) =>
+    `<li class="${i === day ? "today" : ""}"><span>${DAYS[i]}</span><span class="${h ? "" : "off"}">${h ? h.replace("-"," – ") : "выходной"}</span></li>`).join("");
+}
+render();
+setInterval(render, 60000);
+
+/* нижняя панель появляется, когда кнопки в начале страницы уже не видны */
+new IntersectionObserver(([e]) => $("bar").classList.toggle("show", !e.isIntersecting)).observe($("heroActions"));
+</script>
+</body>
+</html>
